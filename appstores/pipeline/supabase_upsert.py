@@ -25,8 +25,9 @@ SOURCE_LABELS = {
 # sector -> specific industry label (matches businesses.industry conventions)
 INDUSTRY_MAP = {
     "banking": "Banking",
-    "telecom": "Telecom",
-    "qsr": "Fast Food",
+    "telecom": "Telecoms",
+    "qsr": "QSR",
+    "filling_station": "Filling Station",
     "delivery": "Food Delivery",
     "retail": "Retail",
 }
@@ -42,21 +43,27 @@ def _load_businesses():
     offset = 0
     while True:
         rows = (supabase.table("businesses")
-                .select("id, name, brand, branch_name")
+                .select("id, name, brand, branch_name, is_excluded")
                 .range(offset, offset + 999).execute().data)
         for r in rows:
-            prefer = not (r.get("branch_name") or "")
+            # App reviews are brand-wide: never file them on a branch row.
+            # (A branch fallback put Wimpy's app reviews on a fake branch
+            # called "South Africa".) Among brand-level rows, a live row beats
+            # an excluded duplicate.
+            if (r.get("branch_name") or "").strip():
+                continue
+            rank = 0 if r.get("is_excluded") else 1
             for key in (r.get("brand"), r.get("name")):
                 if not key:
                     continue
                 k = key.strip().lower()
-                if k not in cache or prefer:
-                    cache[k] = r["id"]
+                if k not in cache or rank > cache[k][1]:
+                    cache[k] = (r["id"], rank)
         if len(rows) < 1000:
             break
         offset += 1000
-    _business_cache = cache
-    return cache
+    _business_cache = {k: v[0] for k, v in cache.items()}
+    return _business_cache
 
 
 def _business_id(brand_name: str, industry: str) -> str:

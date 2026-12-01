@@ -60,6 +60,19 @@ HELLOPETER_BUSINESSES = [
     {"brand_name": "Wimpy", "slug": "wimpy", "industry": "QSR"},
     {"brand_name": "Spur", "slug": "spur-steak-ranches", "industry": "QSR"},
 
+    # --- QSR gaps (added 2026-12-01: no HelloPeter collection, where the complaints are) ---
+    {"brand_name": "Chicken Licken", "slug": "chicken-licken", "industry": "QSR"},
+    {"brand_name": "Ocean Basket", "slug": "ocean-basket", "industry": "QSR"},
+    {"brand_name": "Roman's Pizza", "slug": "romans-pizza", "industry": "QSR"},
+
+    # --- Filling stations (added 2026-12-01) ---
+    {"brand_name": "Engen", "slug": "engen-petroleum", "industry": "Filling Station"},
+    {"brand_name": "Shell", "slug": "shell-south-africa", "industry": "Filling Station"},
+    {"brand_name": "Sasol", "slug": "sasol", "industry": "Filling Station"},
+    {"brand_name": "BP", "slug": "bp-southern-africa", "industry": "Filling Station"},
+    {"brand_name": "Astron Energy", "slug": "astron-energy", "industry": "Filling Station"},
+    {"brand_name": "TotalEnergies", "slug": "total-energies", "industry": "Filling Station"},
+
     # --- Insurance (added 2026-11-21) ---
     {"brand_name": "Naked Insurance", "slug": "naked-insurance", "industry": "Insurance"},
     {"brand_name": "Pineapple", "slug": "pineapple-insurance", "industry": "Insurance"},
