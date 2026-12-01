@@ -17,6 +17,10 @@ MANUAL_WINDOW = bool(os.getenv("HP_FROM"))
 # run stays well inside the job's time limit; brands not reached catch up next week.
 BACKFILL_PAGES = int(os.getenv("HP_BACKFILL_PAGES") or 1500)
 SLACK_DAYS = 7  # "reaches the start" allows a week, since a brand may simply have had no reviews that week
+# HelloPeter's review list only pages back about two months (1 Dec 2026 run: every
+# catch-up stopped at 1-6 Oct with "page didn't load"). Asking for more just re-reads
+# the same pages every week, so a history start older than this is moved up to it.
+HP_REACHABLE_DAYS = int(os.getenv("HP_REACHABLE_DAYS") or 60)
 DATE_TO = (datetime.fromisoformat(os.getenv("HP_TO")) + timedelta(days=1)
            if os.getenv("HP_TO") else datetime.max)
 
@@ -70,10 +74,13 @@ WAIT_NEW_PAGE_JS = """
 
 def history_start(biz):
     if biz.get("history_from"):
-        return datetime.fromisoformat(biz["history_from"])
-    if biz.get("history_days"):
-        return datetime.now() - timedelta(days=int(biz["history_days"]))
-    return None
+        start = datetime.fromisoformat(biz["history_from"])
+    elif biz.get("history_days"):
+        start = datetime.now() - timedelta(days=int(biz["history_days"]))
+    else:
+        return None
+    floor = (datetime.now() - timedelta(days=HP_REACHABLE_DAYS)).replace(hour=0, minute=0, second=0, microsecond=0)
+    return max(start, floor)
 
 
 def needs_history(biz, start):
