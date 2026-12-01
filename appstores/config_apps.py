@@ -139,7 +139,7 @@ SA_APPS = [
 
     # --- QSR apps ---
     {
-        "brand_name": "KFC South Africa",
+        "brand_name": "KFC",  # 2026-12-01: "KFC South Africa" filed reviews on an excluded duplicate
         "sector": "qsr",
         "country": "ZA",
         "google_play_id": "com.kfc.sa",
@@ -147,7 +147,7 @@ SA_APPS = [
         "apple_app_name": None,
     },
     {
-        "brand_name": "Nando's South Africa",
+        "brand_name": "Nando's",  # 2026-12-01: "Nando's South Africa" filed reviews on an excluded duplicate
         "sector": "qsr",
         "country": "ZA",
         "google_play_id": "co.za.nandos.nandosapp",
@@ -179,7 +179,7 @@ SA_APPS = [
         "apple_app_name": None,
     },
     {
-        "brand_name": "Spur Africa",
+        "brand_name": "Spur",  # 2026-12-01: "Spur Africa" filed reviews on a fake branch called "Africa"
         "sector": "qsr",
         "country": "ZA",
         "google_play_id": "com.spur.africa",
@@ -187,7 +187,7 @@ SA_APPS = [
         "apple_app_name": None,
     },
     {
-        "brand_name": "RocoMamas South Africa",
+        "brand_name": "RocoMamas",  # 2026-12-01: was "RocoMamas South Africa", which filed reviews on an excluded duplicate
         "sector": "qsr",
         "country": "ZA",
         "google_play_id": "com.rocomamas.app",
@@ -195,10 +195,62 @@ SA_APPS = [
         "apple_app_name": None,
     },
     {
-        "brand_name": "Wimpy South Africa",
+        "brand_name": "Wimpy",  # 2026-12-01: "Wimpy South Africa" filed reviews on a fake branch called "South Africa"
         "sector": "qsr",
         "country": "ZA",
         "google_play_id": "za.co.wigroup.wimpy",
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+
+    # --- QSR apps added 2026-12-01 (focus sectors: where the friction is) ---
+    {
+        "brand_name": "McDonald's",
+        "sector": "qsr",
+        "country": "ZA",
+        "google_play_id": "za.mcdonalds.delivery",
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+    {
+        "brand_name": "Ocean Basket",
+        "sector": "qsr",
+        "country": "ZA",
+        "google_play_id": "com.oceanbasket.orderingapp",
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+    {
+        "brand_name": "Roman's Pizza",
+        "sector": "qsr",
+        "country": "ZA",
+        "google_play_id": "co.za.romanspizza.mobile.app",
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+
+    # --- Filling station apps (added 2026-12-01) ---
+    {
+        "brand_name": "Engen",
+        "sector": "filling_station",
+        "country": "ZA",
+        "google_play_id": "com.engenoil.consumerapp",
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+    {
+        "brand_name": "Shell",
+        "sector": "filling_station",
+        "country": "ZA",
+        "google_play_id": "za.co.figment.vplusapp",
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+    {
+        "brand_name": "Sasol",
+        "sector": "filling_station",
+        "country": "ZA",
+        "google_play_id": "com.sasol.lifestyle",
         "apple_app_id": None,
         "apple_app_name": None,
     },
