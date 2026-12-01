@@ -91,15 +91,20 @@ def upsert_appstore_reviews(records: list):
         logger.warning("No records to upsert.")
         return
 
-    ids = [r["review_id"] for r in records]
+    # Per source, so the (source, external_review_id) unique index is used.
+    by_source = {}
+    for r in records:
+        by_source.setdefault(SOURCE_LABELS.get(r["source"], r["source"]), []).append(r["review_id"])
     existing = set()
     try:
-        for i in range(0, len(ids), 100):
-            resp = (supabase.table(TABLE)
-                    .select("external_review_id")
-                    .in_("external_review_id", ids[i:i + 100])
-                    .execute())
-            existing.update(x["external_review_id"] for x in resp.data)
+        for src, ids in by_source.items():
+            for i in range(0, len(ids), 100):
+                resp = (supabase.table(TABLE)
+                        .select("external_review_id")
+                        .eq("source", src)
+                        .in_("external_review_id", ids[i:i + 100])
+                        .execute())
+                existing.update(x["external_review_id"] for x in resp.data)
     except Exception as e:
         logger.error(f"Dedupe lookup failed, aborting to avoid duplicates: {e}")
         return

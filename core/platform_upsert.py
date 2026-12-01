@@ -193,15 +193,22 @@ def save_platform_reviews(rows: list) -> int:
     if not rows:
         return 0
 
-    ids = [r["platform_review_id"] for r in rows]
+    # Look ids up per source: the unique index is on (source, external_review_id),
+    # so a lookup by id alone scans the whole table and timed out on 1 Dec 2026
+    # (Absa and Capitec saved nothing).
+    by_source = {}
+    for r in rows:
+        by_source.setdefault(r["source"], []).append(r["platform_review_id"])
     existing = set()
     try:
-        for i in range(0, len(ids), 100):
-            resp = (supabase.table(TABLE)
-                    .select("external_review_id")
-                    .in_("external_review_id", ids[i:i + 100])
-                    .execute())
-            existing.update(x["external_review_id"] for x in resp.data)
+        for src, ids in by_source.items():
+            for i in range(0, len(ids), 100):
+                resp = (supabase.table(TABLE)
+                        .select("external_review_id")
+                        .eq("source", src)
+                        .in_("external_review_id", ids[i:i + 100])
+                        .execute())
+                existing.update(x["external_review_id"] for x in resp.data)
     except Exception as e:
         print(f"  ⚠️ Dedupe lookup failed, aborting to avoid duplicates: {e}")
         return 0
