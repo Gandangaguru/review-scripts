@@ -14,11 +14,19 @@ on:
         description: "HelloPeter backfill end date (YYYY-MM-DD, inclusive). Leave blank for today."
         required: false
         default: ""
+      hp_only:
+        description: "Only these HelloPeter industries or brands, comma-separated (e.g. Telecoms,Banking,QSR,Filling Station or KFC,Vodacom). Blank = all."
+        required: false
+        default: ""
+      hp_max_pages:
+        description: "Max pages per brand (8 reviews a page). Blank = 200."
+        required: false
+        default: ""
 
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350  # GitHub-hosted max is 360; backfills need the room
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
@@ -43,6 +51,8 @@ jobs:
         env:
           HP_FROM: ${{ inputs.hp_from }}
           HP_TO: ${{ inputs.hp_to }}
+          HP_ONLY: ${{ inputs.hp_only }}
+          HP_MAX_PAGES: ${{ inputs.hp_max_pages }}
 
       - name: Crawl Takealot
         working-directory: core

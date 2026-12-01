@@ -28,6 +28,7 @@ INDUSTRY_MAP = {
     "telecom": "Telecoms",
     "qsr": "QSR",
     "filling_station": "Filling Station",
+    "pay_tv": "Pay TV & Streaming",
     "delivery": "Food Delivery",
     "retail": "Retail",
 }

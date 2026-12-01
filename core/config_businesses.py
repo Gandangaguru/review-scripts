@@ -5,23 +5,29 @@ Run `python verify_slugs.py` after editing to confirm every slug is valid.
 industry = specific label; the consolidated bucket is derived in platform_upsert.py.
 """
 
+# History depth (Kev, 2026-12-01). The weekly run reads the last 10 days. A brand with
+# "history_from" (a date) or "history_days" is also read back that far, once, the first
+# time its stored HelloPeter reviews don't reach that far (see main.py). Hard hitters go
+# back to 1 July 2026, where the banks' and telcos' HelloPeter history already starts.
+HARD_HITTER_FROM = "2026-07-01"
+
 HELLOPETER_BUSINESSES = [
     # --- Banking ---
-    {"brand_name": "Absa", "slug": "absa", "industry": "Banking"},
-    {"brand_name": "Capitec", "slug": "capitec-bank", "industry": "Banking"},
-    {"brand_name": "FNB", "slug": "first-national-bank", "industry": "Banking"},
-    {"brand_name": "Standard Bank", "slug": "standard-bank", "industry": "Banking"},
-    {"brand_name": "Nedbank", "slug": "nedbank", "industry": "Banking"},
-    {"brand_name": "African Bank", "slug": "african-bank", "industry": "Banking"},
-    {"brand_name": "Discovery Bank", "slug": "discovery-bank", "industry": "Banking"},
-    {"brand_name": "GoTyme", "slug": "tymebank", "industry": "Banking"},
+    {"brand_name": "Absa", "slug": "absa", "industry": "Banking", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Capitec", "slug": "capitec-bank", "industry": "Banking", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "FNB", "slug": "first-national-bank", "industry": "Banking", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Standard Bank", "slug": "standard-bank", "industry": "Banking", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Nedbank", "slug": "nedbank", "industry": "Banking", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "African Bank", "slug": "african-bank", "industry": "Banking", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Discovery Bank", "slug": "discovery-bank", "industry": "Banking", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "GoTyme", "slug": "tymebank", "industry": "Banking", "history_from": HARD_HITTER_FROM},
 
     # --- Telecoms / ISP ---
-    {"brand_name": "Vodacom", "slug": "vodacom", "industry": "ISP"},
-    {"brand_name": "MTN", "slug": "mtn", "industry": "ISP"},
-    {"brand_name": "Cell C", "slug": "cell-c", "industry": "ISP"},
-    {"brand_name": "Telkom", "slug": "telkom", "industry": "ISP"},
-    {"brand_name": "Rain", "slug": "rain-internet-service-provider", "industry": "ISP"},
+    {"brand_name": "Vodacom", "slug": "vodacom", "industry": "Telecoms", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "MTN", "slug": "mtn", "industry": "Telecoms", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Cell C", "slug": "cell-c", "industry": "Telecoms", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Telkom", "slug": "telkom", "industry": "Telecoms", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Rain", "slug": "rain-internet-service-provider", "industry": "Telecoms", "history_from": HARD_HITTER_FROM},
 
     # --- Insurance ---
     {"brand_name": "Discovery Insure", "slug": "discovery-insure", "industry": "Insurance"},
@@ -40,11 +46,11 @@ HELLOPETER_BUSINESSES = [
     {"brand_name": "Shoprite", "slug": "shoprite", "industry": "Traditional Supermarkets & Grocery Retail"},
 
     # --- Restaurants / delivery ---
-    {"brand_name": "Mr D Food", "slug": "mr-delivery", "industry": "Restaurants"},
-    {"brand_name": "KFC", "slug": "kfc", "industry": "Restaurants"},
-    {"brand_name": "Nando's", "slug": "nandos", "industry": "Restaurants"},
-    {"brand_name": "Burger King", "slug": "burger-king-south-africa-pty-ltd", "industry": "Restaurants"},
-    {"brand_name": "Debonairs Pizza", "slug": "debonairs-pizza", "industry": "Restaurants"},
+    {"brand_name": "Mr D Food", "slug": "mr-delivery", "industry": "Quick-Commerce & Digital Grocery Delivery"},
+    {"brand_name": "KFC", "slug": "kfc", "industry": "QSR", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Nando's", "slug": "nandos", "industry": "QSR", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Burger King", "slug": "burger-king-south-africa-pty-ltd", "industry": "QSR", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Debonairs Pizza", "slug": "debonairs-pizza", "industry": "QSR", "history_from": HARD_HITTER_FROM},
 
     # --- Fashion (added 2026-11-21) ---
     {"brand_name": "Foschini", "slug": "foschini", "industry": "Fashion, Apparel & Footwear"},
@@ -52,27 +58,48 @@ HELLOPETER_BUSINESSES = [
     {"brand_name": "Jet", "slug": "jet", "industry": "Fashion, Apparel & Footwear"},
 
     # --- Restaurants (added 2026-11-21) ---
-    {"brand_name": "McDonald's", "slug": "mcdonalds", "industry": "QSR"},
-    {"brand_name": "Pedros", "slug": "pedros-chicken", "industry": "QSR"},
-    {"brand_name": "RocoMamas", "slug": "rocomamas", "industry": "QSR"},
-    {"brand_name": "Hungry Lion", "slug": "hungry-lion", "industry": "QSR"},
-    {"brand_name": "Steers", "slug": "steers", "industry": "QSR"},
-    {"brand_name": "Wimpy", "slug": "wimpy", "industry": "QSR"},
-    {"brand_name": "Spur", "slug": "spur-steak-ranches", "industry": "QSR"},
+    {"brand_name": "McDonald's", "slug": "mcdonalds", "industry": "QSR", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Pedros", "slug": "pedros-chicken", "industry": "QSR", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "RocoMamas", "slug": "rocomamas", "industry": "QSR", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Hungry Lion", "slug": "hungry-lion", "industry": "QSR", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Steers", "slug": "steers", "industry": "QSR", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Wimpy", "slug": "wimpy", "industry": "QSR", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Spur", "slug": "spur-steak-ranches", "industry": "QSR", "history_from": HARD_HITTER_FROM},
 
     # --- QSR gaps (added 2026-12-01: no HelloPeter collection, where the complaints are) ---
-    {"brand_name": "Chicken Licken", "slug": "chicken-licken", "industry": "QSR"},
-    {"brand_name": "Ocean Basket", "slug": "ocean-basket", "industry": "QSR"},
-    {"brand_name": "Roman's Pizza", "slug": "romans-pizza", "industry": "QSR"},
+    {"brand_name": "Chicken Licken", "slug": "chicken-licken", "industry": "QSR", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Ocean Basket", "slug": "ocean-basket", "industry": "QSR", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Roman's Pizza", "slug": "romans-pizza", "industry": "QSR", "history_from": HARD_HITTER_FROM},
 
     # --- Filling stations (added 2026-12-01) ---
-    {"brand_name": "Engen", "slug": "engen-petroleum", "industry": "Filling Station"},
-    {"brand_name": "Shell", "slug": "shell-south-africa", "industry": "Filling Station"},
-    {"brand_name": "Sasol", "slug": "sasol", "industry": "Filling Station"},
-    {"brand_name": "BP", "slug": "bp-southern-africa", "industry": "Filling Station"},
-    {"brand_name": "Astron Energy", "slug": "astron-energy", "industry": "Filling Station"},
-    {"brand_name": "TotalEnergies", "slug": "total-energies", "industry": "Filling Station"},
+    {"brand_name": "Engen", "slug": "engen-petroleum", "industry": "Filling Station", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Shell", "slug": "shell-south-africa", "industry": "Filling Station", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Sasol", "slug": "sasol", "industry": "Filling Station", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "BP", "slug": "bp-southern-africa", "industry": "Filling Station", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Astron Energy", "slug": "astron-energy", "industry": "Filling Station", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "TotalEnergies", "slug": "total-energies", "industry": "Filling Station", "history_from": HARD_HITTER_FROM},
 
+    # --- Fibre / ISP and telecoms gaps (added 2026-12-01; weekly only, no history backfill) ---
+    {"brand_name": "Afrihost", "slug": "afri-host-com", "industry": "ISP"},
+    {"brand_name": "Openserve", "slug": "open-serve", "industry": "ISP"},
+    {"brand_name": "Vumatel", "slug": "vumatel", "industry": "ISP"},
+    {"brand_name": "MetroFibre", "slug": "metrofibre-networx", "industry": "ISP"},
+    {"brand_name": "Vox", "slug": "vox-telecom", "industry": "ISP"},
+    {"brand_name": "Frogfoot", "slug": "frogfoot-fibre", "industry": "ISP"},
+    {"brand_name": "Herotel", "slug": "herotel", "industry": "ISP"},
+    {"brand_name": "Cool Ideas", "slug": "cool-ideas-service-provider", "industry": "ISP"},
+    {"brand_name": "Blu Label Connect", "slug": "blu-label-connect", "industry": "Telecoms"},
+    # --- Banking gaps (added 2026-12-01; weekly only) ---
+    {"brand_name": "Investec", "slug": "investec", "industry": "Banking"},
+    {"brand_name": "Bank Zero", "slug": "bank-zero-mutual-bank", "industry": "Banking"},
+    # --- QSR gaps, second pass (added 2026-12-01; weekly only) ---
+    {"brand_name": "Fishaways", "slug": "fishaways", "industry": "QSR"},
+    {"brand_name": "Pizza Hut", "slug": "pizza-hut-sa", "industry": "QSR"},
+    {"brand_name": "Galito's", "slug": "galitos", "industry": "QSR"},
+    # --- Added 2026-12-01 (Kev): big fibre ISPs with 60 days of history; MultiChoice is a target client ---
+    {"brand_name": "Webafrica", "slug": "webafrica", "industry": "ISP", "history_days": 60},
+    {"brand_name": "Mweb", "slug": "mweb", "industry": "ISP", "history_days": 60},
+    {"brand_name": "MultiChoice", "slug": "dstv-multichoice", "industry": "Pay TV & Streaming", "history_from": HARD_HITTER_FROM},
     # --- Insurance (added 2026-11-21) ---
     {"brand_name": "Naked Insurance", "slug": "naked-insurance", "industry": "Insurance"},
     {"brand_name": "Pineapple", "slug": "pineapple-insurance", "industry": "Insurance"},

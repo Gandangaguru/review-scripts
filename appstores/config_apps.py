@@ -255,6 +255,24 @@ SA_APPS = [
         "apple_app_name": None,
     },
 
+    # --- Pay TV & Streaming (added 2026-12-01: MultiChoice is a target client) ---
+    {
+        "brand_name": "MultiChoice",  # DStv Stream
+        "sector": "pay_tv",
+        "country": "ZA",
+        "google_play_id": "com.dstvmobile.android",
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+    {
+        "brand_name": "MultiChoice",  # MyDStv SA: account, billing, decoder errors
+        "sector": "pay_tv",
+        "country": "ZA",
+        "google_play_id": "com.multichoice.dstvselfservice",
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+
     # --- Delivery / retail ---
     {
         "brand_name": "Mr D Food",
