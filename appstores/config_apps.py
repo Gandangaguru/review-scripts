@@ -265,10 +265,72 @@ SA_APPS = [
         "apple_app_name": None,
     },
     {
-        "brand_name": "MultiChoice",  # MyDStv SA: account, billing, decoder errors
+        "brand_name": "MultiChoice",  # MyDStv: account, billing, decoder errors (com.multichoice.dstvselfservice returned nothing)
         "sector": "pay_tv",
         "country": "ZA",
-        "google_play_id": "com.multichoice.dstvselfservice",
+        "google_play_id": "com.multichoice.mydstv.thiane",
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+
+    # --- Streaming (added 2026-12-01, Kev): SA apps uncapped; global apps capped at 500 a run ---
+    {
+        "brand_name": "SABC+",  # SABC
+        "sector": "pay_tv",
+        "country": "ZA",
+        "google_play_id": "tv.sabcplus.vod",
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+    {
+        "brand_name": "eVOD",  # e.tv / eMedia
+        "sector": "pay_tv",
+        "country": "ZA",
+        "google_play_id": "com.brightcove.evod",
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+    {
+        "brand_name": "Viu",  # Viu
+        "sector": "pay_tv",
+        "country": "ZA",
+        "google_play_id": "com.vuclip.viu",
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+    {
+        "brand_name": "Netflix",  # Netflix
+        "sector": "pay_tv",
+        "country": "ZA",
+        "google_play_id": "com.netflix.mediaclient",
+        "max_reviews": 500,  # global app, not geo-located
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+    {
+        "brand_name": "Disney+",  # Disney+
+        "sector": "pay_tv",
+        "country": "ZA",
+        "google_play_id": "com.disney.disneyplus",
+        "max_reviews": 500,  # global app, not geo-located
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+    {
+        "brand_name": "Apple TV",  # Apple TV
+        "sector": "pay_tv",
+        "country": "ZA",
+        "google_play_id": "com.apple.atve.androidtv.appletv",
+        "max_reviews": 500,  # global app, not geo-located
+        "apple_app_id": None,
+        "apple_app_name": None,
+    },
+    {
+        "brand_name": "Prime Video",  # Amazon Prime Video
+        "sector": "pay_tv",
+        "country": "ZA",
+        "google_play_id": "com.amazon.avod.thirdpartyclient",
+        "max_reviews": 500,  # global app, not geo-located
         "apple_app_id": None,
         "apple_app_name": None,
     },
@@ -316,7 +378,7 @@ SA_APPS = [
     },
 ]
 
-REVIEWS_PER_APP = 50
+REVIEWS_PER_APP = None  # no global cap any more: each app reads its whole window unless it sets "max_reviews"
 COUNTRY_CODE = "za"
 LANG_CODE = "en"
 
