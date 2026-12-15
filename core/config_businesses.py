@@ -22,6 +22,13 @@ HELLOPETER_BUSINESSES = [
     {"brand_name": "Discovery Bank", "slug": "discovery-bank", "industry": "Banking", "history_from": HARD_HITTER_FROM},
     {"brand_name": "GoTyme", "slug": "tymebank", "industry": "Banking", "history_from": HARD_HITTER_FROM},
 
+        # --- E-Commerce & Online Marketplaces (added 2026-12-15, Kev) ---
+    {"brand_name": "Takealot", "slug": "take2takealot", "industry": "E-Commerce & Online Marketplaces"},
+    {"brand_name": "Superbalist", "slug": "superbalist-com", "industry": "E-Commerce & Online Marketplaces", "history_days": 60},
+    {"brand_name": "OneDayOnly", "slug": "onedayonly-offers", "industry": "E-Commerce & Online Marketplaces", "history_days": 60},
+    {"brand_name": "Bash", "slug": "bash", "industry": "E-Commerce & Online Marketplaces"},
+    {"brand_name": "MyRunway", "slug": "myrunwaycoza", "industry": "E-Commerce & Online Marketplaces", "history_days": 60},
+
     # --- Telecoms / ISP ---
     {"brand_name": "Vodacom", "slug": "vodacom", "industry": "Telecoms", "history_from": HARD_HITTER_FROM},
     {"brand_name": "MTN", "slug": "mtn", "industry": "Telecoms", "history_from": HARD_HITTER_FROM},
@@ -36,12 +43,9 @@ HELLOPETER_BUSINESSES = [
     {"brand_name": "MiWay", "slug": "miway", "industry": "Insurance"},
 
     # --- Retail ---
-    {"brand_name": "Takealot", "slug": "take2takealot", "industry": "Retail"},
     {"brand_name": "Checkers Sixty60", "slug": "checkers-sixty60", "industry": "Retail"},
     {"brand_name": "Pick n Pay", "slug": "pick-n-pay", "industry": "Retail"},
     {"brand_name": "Woolworths", "slug": "woolworths", "industry": "Retail"},
-    {"brand_name": "Mr Price", "slug": "mr-price", "industry": "Retail"},
-    {"brand_name": "Edgars", "slug": "edgars", "industry": "Retail"},
     {"brand_name": "Checkers", "slug": "checkers-checkers-hypers", "industry": "Traditional Supermarkets & Grocery Retail"},
     {"brand_name": "Shoprite", "slug": "shoprite", "industry": "Traditional Supermarkets & Grocery Retail"},
 
@@ -54,8 +58,9 @@ HELLOPETER_BUSINESSES = [
 
     # --- Fashion (added 2026-11-21) ---
     {"brand_name": "Foschini", "slug": "foschini", "industry": "Fashion, Apparel & Footwear"},
-    {"brand_name": "Bash", "slug": "bash", "industry": "E-Commerce & Online Marketplaces"},
     {"brand_name": "Jet", "slug": "jet", "industry": "Fashion, Apparel & Footwear"},
+    {"brand_name": "Edgars", "slug": "edgars", "industry": "Retail"},
+    {"brand_name": "Mr Price", "slug": "mr-price", "industry": "Retail"},
 
     # --- Restaurants (added 2026-11-21) ---
     {"brand_name": "McDonald's", "slug": "mcdonalds", "industry": "QSR", "history_from": HARD_HITTER_FROM},
