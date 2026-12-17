@@ -112,4 +112,54 @@ HELLOPETER_BUSINESSES = [
     {"brand_name": "Hollard", "slug": "hollard-insurance", "industry": "Insurance"},
     {"brand_name": "1st for Women", "slug": "first-for-women-insurance", "industry": "Insurance"},
 
+    # --- Every brand showing in every sector (Kev, 2026-12-17): brands that had no HelloPeter collection.
+    # Slugs checked on hellopeter.com the same day. 60 days of history once, then weekly. ---
+    # Supermarkets and mass retail
+    {"brand_name": "SPAR", "slug": "spar", "industry": "Traditional Supermarkets & Grocery Retail", "history_days": 60},
+    {"brand_name": "Food Lover's", "slug": "food-lovers-market", "industry": "Traditional Supermarkets & Grocery Retail", "history_days": 60},
+    {"brand_name": "Boxer", "slug": "boxer-superstores", "industry": "Discount, General & Mass Retail", "history_days": 60},
+    {"brand_name": "Game", "slug": "game", "industry": "Discount, General & Mass Retail", "history_days": 60},
+    {"brand_name": "Makro", "slug": "makro", "industry": "Discount, General & Mass Retail", "history_days": 60},
+    # Fashion
+    {"brand_name": "PEP", "slug": "pep", "industry": "Fashion, Apparel & Footwear", "history_days": 60},
+    {"brand_name": "Ackermans", "slug": "ackermans", "industry": "Fashion, Apparel & Footwear", "history_days": 60},
+    {"brand_name": "Truworths", "slug": "truworths", "industry": "Fashion, Apparel & Footwear", "history_days": 60},
+    {"brand_name": "Totalsports", "slug": "totalsports", "industry": "Fashion, Apparel & Footwear", "history_days": 60},
+    {"brand_name": "Sportscene", "slug": "sportscene", "industry": "Fashion, Apparel & Footwear", "history_days": 60},
+    {"brand_name": "Markham", "slug": "markham", "industry": "Fashion, Apparel & Footwear", "history_days": 60},
+    # Pharmacy and healthcare
+    {"brand_name": "Clicks", "slug": "clicks", "industry": "Pharmacy", "history_days": 60},
+    {"brand_name": "Dis-Chem", "slug": "dis-chem", "industry": "Pharmacy", "history_days": 60},
+    {"brand_name": "Netcare", "slug": "netcare", "industry": "Healthcare", "history_days": 60},
+    {"brand_name": "Mediclinic", "slug": "medi-clinic", "industry": "Healthcare", "history_days": 60},
+    {"brand_name": "Life Healthcare", "slug": "life-healthcare", "industry": "Healthcare", "history_days": 60},
+    {"brand_name": "Discovery", "slug": "discovery-health", "industry": "Health Cover", "history_days": 60},
+    # Hardware
+    {"brand_name": "Builders Warehouse", "slug": "builders-warehouse", "industry": "Hardware, DIY & Home Improvement", "history_days": 60},
+    {"brand_name": "Cashbuild", "slug": "cashbuild", "industry": "Hardware, DIY & Home Improvement", "history_days": 60},
+    {"brand_name": "CTM", "slug": "ctm-south-africa", "industry": "Hardware, DIY & Home Improvement", "history_days": 60},
+    # Logistics
+    {"brand_name": "The Courier Guy", "slug": "the-courier-guy", "industry": "Logistics", "history_days": 60},
+    {"brand_name": "Aramex", "slug": "aramex-south-africa", "industry": "Logistics", "history_days": 60},
+    {"brand_name": "DHL", "slug": "dhl-international", "industry": "Logistics", "history_days": 60},
+    {"brand_name": "FedEx", "slug": "fedex-express", "industry": "Logistics", "history_days": 60},
+    {"brand_name": "Fastway Couriers", "slug": "fastway-couriers-south-africa", "industry": "Logistics", "history_days": 60},
+    {"brand_name": "PostNet", "slug": "postnet-sa", "industry": "Logistics", "history_days": 60},
+    # Motoring
+    {"brand_name": "Midas", "slug": "midas", "industry": "Automotive", "history_days": 60},
+    {"brand_name": "AutoZone", "slug": "autozone", "industry": "Automotive", "history_days": 60},
+    {"brand_name": "Supa Quick", "slug": "supa-quick", "industry": "Automotive Repair", "history_days": 60},
+    {"brand_name": "Tiger Wheel & Tyre", "slug": "tiger-wheel-and-tyre", "industry": "Automotive Repair", "history_days": 60},
+    {"brand_name": "Hi-Q", "slug": "hi-q", "industry": "Automotive Repair", "history_days": 60},
+    {"brand_name": "Car Service City", "slug": "car-service-city", "industry": "Automotive Repair", "history_days": 60},
+    {"brand_name": "Bosch Car Service", "slug": "bosch-service", "industry": "Automotive Repair", "history_days": 60},
+    # Financial services and insurance
+    {"brand_name": "Sanlam", "slug": "sanlam", "industry": "Financial Services", "history_days": 60},
+    {"brand_name": "Old Mutual", "slug": "old-mutual", "industry": "Insurance", "history_days": 60},
+    {"brand_name": "Momentum", "slug": "momentum", "industry": "Insurance", "history_days": 60},
+    # Fitness, leisure and streaming
+    {"brand_name": "Virgin Active", "slug": "virgin-active-south-africa", "industry": "Fitness", "history_days": 60},
+    {"brand_name": "Planet Fitness", "slug": "planet-fitness", "industry": "Fitness", "history_days": 60},
+    {"brand_name": "Sun International", "slug": "sun-international", "industry": "Hospitality", "history_days": 60},
+    {"brand_name": "Netflix", "slug": "netflix", "industry": "Pay TV & Streaming", "history_days": 60},
 ]
