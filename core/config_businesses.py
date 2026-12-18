@@ -105,6 +105,15 @@ HELLOPETER_BUSINESSES = [
     {"brand_name": "Webafrica", "slug": "webafrica", "industry": "ISP", "history_days": 60},
     {"brand_name": "Mweb", "slug": "mweb", "industry": "ISP", "history_days": 60},
     {"brand_name": "MultiChoice", "slug": "dstv-multichoice", "industry": "Pay TV & Streaming", "history_from": HARD_HITTER_FROM},
+    # --- Pay TV & Streaming (added 2026-12-18, Kev: "We only have MultiChoice"). Slugs checked on hellopeter.com that day.
+    # Prime Video and Viu get few reviews (8 and 3 in 2026), so they read back a year to reach 10 reviews.
+    # Left out: Showmax (no review since 26 Jun 2026), Apple TV+ (4 reviews ever), eVOD (16, none recent), and SABC+:
+    # HelloPeter's "sabc" page is about the broadcaster's programming, not the SABC+ app.
+    {"brand_name": "Netflix", "slug": "netflix", "industry": "Pay TV & Streaming", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Disney+", "slug": "disney-plus", "industry": "Pay TV & Streaming", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "OpenView", "slug": "openview-hd", "industry": "Pay TV & Streaming", "history_from": HARD_HITTER_FROM},
+    {"brand_name": "Prime Video", "slug": "prime-video", "industry": "Pay TV & Streaming", "history_days": 365},
+    {"brand_name": "Viu", "slug": "viu-south-africa", "industry": "Pay TV & Streaming", "history_days": 365},
     # --- Insurance (added 2026-11-21) ---
     {"brand_name": "Naked Insurance", "slug": "naked-insurance", "industry": "Insurance"},
     {"brand_name": "Pineapple", "slug": "pineapple-insurance", "industry": "Insurance"},
@@ -157,9 +166,8 @@ HELLOPETER_BUSINESSES = [
     {"brand_name": "Sanlam", "slug": "sanlam", "industry": "Financial Services", "history_days": 60},
     {"brand_name": "Old Mutual", "slug": "old-mutual", "industry": "Insurance", "history_days": 60},
     {"brand_name": "Momentum", "slug": "momentum", "industry": "Insurance", "history_days": 60},
-    # Fitness, leisure and streaming
+    # Fitness and leisure (Netflix moved to the Pay TV & Streaming block, 2026-12-18)
     {"brand_name": "Virgin Active", "slug": "virgin-active-south-africa", "industry": "Fitness", "history_days": 60},
     {"brand_name": "Planet Fitness", "slug": "planet-fitness", "industry": "Fitness", "history_days": 60},
     {"brand_name": "Sun International", "slug": "sun-international", "industry": "Hospitality", "history_days": 60},
-    {"brand_name": "Netflix", "slug": "netflix", "industry": "Pay TV & Streaming", "history_days": 60},
 ]
