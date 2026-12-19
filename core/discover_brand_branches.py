@@ -62,12 +62,19 @@ def title_matches(title: str, brand: str, aliases: list[str]) -> bool:
     return any(re.search(rf"(^|\W){re.escape(a.lower())}(\W|$)", t) for a in [brand, *aliases])
 
 
-def branch_name_from(title: str, brand: str, aliases: list[str], city: str) -> str:
+def real_place(value) -> str | None:
+    """A place name must contain a letter. Google sometimes gives "&" as the city when the address is a corner
+    ("Cnr Main & Long Rd"); stored as-is that became Shell's branch AND city "&" (Kev, 2026-12-19)."""
+    v = (value or "").strip()
+    return v if re.search(r"[A-Za-z]", v) else None
+
+
+def branch_name_from(title: str, brand: str, aliases: list[str], city: str) -> str | None:
     name = title or ""
     for a in sorted([brand, *aliases], key=len, reverse=True):
         name = re.sub(rf"^\s*{re.escape(a)}\b[\s\-–|,:]*", "", name, flags=re.I)
-    name = name.strip(" -–|,:")
-    return name or (city or "").strip() or title
+    name = name.strip(" -–|,:&/")
+    return real_place(name) or real_place(city) or None
 
 
 def discovery_bodies(search: str, max_per_search: int, provinces: list[str]) -> dict:
@@ -186,7 +193,7 @@ def main():
         if pid in known:
             skipped["known"] += 1
             continue
-        city = (it.get("city") or "").strip() or None
+        city = real_place(it.get("city"))
         new_rows.append({
             "name": title,
             "brand": brand,
