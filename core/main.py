@@ -4,6 +4,7 @@ from playwright.async_api import async_playwright
 
 from platform_upsert import save_platform_reviews, make_row, MIN_REVIEW_DATE, supabase, _business_id
 from config_businesses import HELLOPETER_BUSINESSES
+from hellopeter_stated import parse_stated, save_stated
 
 # Date window. For a backfill, set HP_FROM / HP_TO (YYYY-MM-DD, HP_TO inclusive).
 # Left blank (the weekly schedule), it uses the normal rolling window.
@@ -104,6 +105,14 @@ async def scrape_brand(page, slug, industry, brand_name, date_from=None, max_pag
     except Exception:
         print(f"  ⚠️ {brand_name}: no reviews found on page (check slug '{slug}')")
         return rows, 0
+    # HelloPeter's own reply rate for this brand, read once per run from the first page (Kev, 2026-12-19).
+    try:
+        stated = parse_stated(await page.content())
+        if save_stated(supabase, brand_name, stated):
+            said = stated["note"] or "%.0f%% of complaints answered" % stated["reply_rate"]
+            print(f"  ↩ {brand_name}: HelloPeter states {said}")
+    except Exception as e:  # noqa: BLE001
+        print(f"  ⚠️ {brand_name}: stated reply rate not read ({e})")
 
     oldest = None
     for page_no in range(1, max_pages + 1):
